@@ -29,9 +29,7 @@ export async function POST(request: NextRequest) {
     }
 
     const user = users[0]
-    console.log("[v0] User found:", user.email, "hash prefix:", String(user.password_hash).substring(0, 10))
     const passwordMatch = await bcrypt.compare(password, String(user.password_hash))
-    console.log("[v0] Password match result:", passwordMatch)
 
     if (!passwordMatch) {
       return NextResponse.json(
